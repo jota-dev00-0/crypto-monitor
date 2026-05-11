@@ -26,7 +26,7 @@ PostgreSQL   SseController  -->  Browser
 ## Stack
 
 - Java 21
-- Spring Boot 3.3
+- Spring Boot 4.0.6
 - Apache Kafka 3.x
 - PostgreSQL 15
 - Java-WebSocket 1.5.4
