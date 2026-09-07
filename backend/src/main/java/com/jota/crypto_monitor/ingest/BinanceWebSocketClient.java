@@ -4,7 +4,6 @@ package com.jota.crypto_monitor.ingest;
 import com.jota.crypto_monitor.model.PriceEventDTO;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.simp.stomp.ConnectionLostException;
 import org.springframework.stereotype.Component;
@@ -19,13 +18,11 @@ import java.time.Instant;
 @Component
 public class BinanceWebSocketClient extends WebSocketClient {
 
-    @Autowired
-    private PriceProducer priceProducer;
+    private final PriceProducer priceProducer;
 
-    @Autowired
     private final ObjectMapper mapper;
 
-    public BinanceWebSocketClient() {
+    public BinanceWebSocketClient(PriceProducer priceProducer) {
         super(URI.create("wss://stream.binance.com:9443/stream?streams=btcusdt@ticker"));
         this.priceProducer = priceProducer;
         this.mapper = new ObjectMapper();

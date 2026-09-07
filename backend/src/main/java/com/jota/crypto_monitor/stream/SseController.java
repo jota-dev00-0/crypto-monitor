@@ -1,6 +1,7 @@
 package com.jota.crypto_monitor.stream;
 
 import com.jota.crypto_monitor.model.PriceEventDTO;
+import com.jota.crypto_monitor.model.PriceUpdateResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -42,7 +43,12 @@ public class SseController {
                 emitter.send(
                         SseEmitter.event()
                                 .name("price-update")
-                                .data(event)
+                            .data(new PriceUpdateResponse(
+                                event.getSymbol(),
+                                event.getPrice(),
+                                event.getVariation(),
+                                event.getReceivedAt()
+                            ))
                 );
 
             } catch (Exception e) {
