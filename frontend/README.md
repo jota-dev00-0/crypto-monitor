@@ -1,32 +1,64 @@
-# React + TypeScript + Vite
+# Crypto Monitor - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dashboard React em tempo real para acompanhar atualizações do monitor de criptomoedas.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- TypeScript
+- Vite 8
+- Tailwind CSS 4
+- Oxlint
 
-## React Compiler
+## Pré-requisitos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js
+- npm
+- Backend em execução em `http://localhost:8080`
 
-## Expanding the Oxlint configuration
+## Executando
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+A aplicação fica disponível em `http://localhost:5173`.
+
+O proxy do Vite encaminha `/api` para `http://localhost:8080`. O cliente abre o stream em:
+
+```text
+/api/prices/stream
+```
+
+## Configuração da API
+
+Para usar diretamente outra URL do backend:
+
+```bash
+VITE_API_BASE_URL=http://localhost:8080 npm run dev
+```
+
+O valor é combinado com `/prices/stream` pelo serviço `src/services/priceService.ts`.
+
+## Comandos
+
+```bash
+npm run dev      # Servidor de desenvolvimento
+npm run build    # Build de produção
+npm run lint     # Análise estática
+npm run preview  # Preview do build
+```
+
+## Estrutura relevante
+
+```text
+src/
+├── App.tsx
+├── index.css
+├── main.tsx
+└── services/
+    └── priceService.ts
+```
+
+`priceService.ts` cria o `EventSource`, escuta eventos nomeados `price-update` e valida os campos `symbol`, `price`, `variation` e `receivedAt` antes de atualizar o dashboard.
